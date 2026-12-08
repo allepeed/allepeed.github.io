@@ -87,7 +87,6 @@
         .btn-secondary { background: #FFFFFF; color: var(--text-dark); border: 1px solid var(--border-color); }
         .btn-primary { background: var(--green-gradient); color: white; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25); }
 
-        /* Shake Animation */
         @keyframes shake {
             10%, 90% { transform: translate3d(-1px, 0, 0); }
             20%, 80% { transform: translate3d(2px, 0, 0); }
@@ -117,14 +116,12 @@
             </div>
 
             <div class="input-group">
-                <!-- Clearer placeholder -->
                 <input type="password" id="password" class="curvy-input" placeholder="Password (Min 8 chars)">
                 <i class="fa-solid fa-eye toggle-password" onclick="togglePassword('password', this)"></i>
                 <span class="error-text" id="password-error">Password must be at least 8 characters.</span>
             </div>
 
             <div class="input-group">
-                <!-- Clearer placeholder -->
                 <input type="password" id="confirm-password" class="curvy-input" placeholder="Confirm password" onkeydown="if(event.key==='Enter') validateAndNext()">
                 <i class="fa-solid fa-eye toggle-password" onclick="togglePassword('confirm-password', this)"></i>
                 <span class="error-text" id="confirm-error">Passwords do not match.</span>
@@ -139,14 +136,13 @@
     </div>
 
     <script>
-        // 1. ROBUST DATA LOADING
+        // 1. LOAD SAVED EMAIL
         function loadSavedEmail() {
             const savedEmail = localStorage.getItem('allepeed_email');
             if (savedEmail) {
                 document.getElementById('email').value = savedEmail;
             }
         }
-
         document.addEventListener('DOMContentLoaded', loadSavedEmail);
         window.addEventListener('pageshow', loadSavedEmail);
 
@@ -156,15 +152,12 @@
             localStorage.setItem('allepeed_email', e.target.value);
             clearError('email');
         });
-        emailInput.addEventListener('blur', function(e) {
-            localStorage.setItem('allepeed_email', e.target.value);
-        });
         
         // 3. CLEAR ERRORS
         document.getElementById('password').addEventListener('input', function() { clearError('password'); });
         document.getElementById('confirm-password').addEventListener('input', function() { clearError('confirm'); });
 
-        // 4. TOGGLE PASSWORD
+        // 4. TOGGLE PASSWORD VISIBILITY
         function togglePassword(inputId, icon) {
             const input = document.getElementById(inputId);
             if (input.type === 'password') {
@@ -178,7 +171,7 @@
             }
         }
 
-        // 5. VALIDATION LOGIC
+        // 5. VALIDATION WITH ALERTS
         function validateAndNext() {
             let isValid = true;
             
@@ -188,36 +181,39 @@
 
             const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
             
-            // Email Check
+            // 1. Email Check
             if (!email || !emailRegex.test(email)) {
                 showError('email');
                 isValid = false;
             }
 
-            // Password Length Check
+            // 2. Password Length Check
             if (password.length < 8) {
                 showError('password');
                 isValid = false;
             }
 
-            // Password Match Check
+            // 3. Password Match Check
             if (password !== confirm) {
                 showError('confirm');
-                // Custom message if confirm is empty vs mismatch
-                if (!confirm) {
-                    document.getElementById('confirm-error').innerText = "Please confirm your password.";
-                } else {
-                    document.getElementById('confirm-error').innerText = "Passwords do not match.";
-                }
                 isValid = false;
             }
 
+            // 4. ACTION
             if (isValid) {
-                // If everything is correct, proceed
                 window.location.href = 'bio-intro.html';
             } else {
-                // If there's an error, vibrate the phone (if supported)
+                // VIBRATE
                 if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
+                
+                // THE ALERT YOU ASKED FOR
+                if (password !== confirm) {
+                    alert("Passwords do not match! Please check and try again.");
+                } else if (password.length < 8) {
+                    alert("Password must be at least 8 characters long.");
+                } else if (!emailRegex.test(email)) {
+                    alert("Please enter a valid email address.");
+                }
             }
         }
 
