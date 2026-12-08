@@ -134,7 +134,6 @@
         </div>
 
     </div>
-
     <script>
         // 1. LOAD SAVED EMAIL
         function loadSavedEmail() {
@@ -171,50 +170,39 @@
             }
         }
 
-        // 5. VALIDATION WITH ALERTS
+        // 5. VALIDATION WITH ALERTS (Early Return Method)
         function validateAndNext() {
-            let isValid = true;
-            
             const email = document.getElementById('email').value.trim();
             const password = document.getElementById('password').value;
             const confirm = document.getElementById('confirm-password').value;
-
             const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            
-            // 1. Email Check
+
+            // Check Email
             if (!email || !emailRegex.test(email)) {
                 showError('email');
-                isValid = false;
+                if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
+                alert("Please enter a valid email address.");
+                return; // Stop the function here
             }
 
-            // 2. Password Length Check
+            // Check Password Length
             if (password.length < 8) {
                 showError('password');
-                isValid = false;
+                if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
+                alert("Password must be at least 8 characters long.");
+                return; // Stop the function here
             }
 
-            // 3. Password Match Check
+            // Check Password Match
             if (password !== confirm) {
                 showError('confirm');
-                isValid = false;
+                if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
+                alert("Passwords do not match! Please check and try again.");
+                return; // Stop the function here
             }
 
-            // 4. ACTION
-            if (isValid) {
-                window.location.href = 'bio-intro.html';
-            } else {
-                // VIBRATE
-                if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
-                
-                // THE ALERT YOU ASKED FOR
-                if (password !== confirm) {
-                    alert("Passwords do not match! Please check and try again.");
-                } else if (password.length < 8) {
-                    alert("Password must be at least 8 characters long.");
-                } else if (!emailRegex.test(email)) {
-                    alert("Please enter a valid email address.");
-                }
-            }
+            // If it passes all checks, go to the next page
+            window.location.href = 'bio-intro.html';
         }
 
         function showError(fieldId) {
