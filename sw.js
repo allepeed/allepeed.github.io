@@ -1,11 +1,12 @@
 // 1. BUMP THIS VERSION NUMBER WITH EVERY NEW DEPLOYMENT
-const CACHE_VERSION = 'allepeed-v1.0.2'; // CHANGED TO v1.0.2
+const CACHE_VERSION = 'allepeed-v1.0.3'; // Bumped to v1.0.3
 const CACHE_ASSETS = [
     '/',
     '/index.html',
     '/app.html',
     '/name-step.html',
-    '/email-step.html', // <--- ADDED THIS!
+    '/email-step.html',
+    '/bio-intro.html', // <--- ADDED BIO INTRO HERE
     '/style.css',
     '/manifest.json',
     '/images/dc7d4e8d-a294-468f-a5e6-976221b2639b.png'
@@ -20,7 +21,6 @@ self.addEventListener('install', (event) => {
                 return cache.addAll(CACHE_ASSETS);
             })
             .then(() => {
-                // This tells the browser to activate the new SW immediately
                 return self.skipWaiting();
             })
     );
@@ -33,7 +33,6 @@ self.addEventListener('activate', (event) => {
         caches.keys().then((cacheNames) => {
             return Promise.all(
                 cacheNames.map((cacheName) => {
-                    // If the cache name is not the current version, delete it
                     if (cacheName !== CACHE_VERSION) {
                         console.log('SW: Deleting old cache:', cacheName);
                         return caches.delete(cacheName);
@@ -41,7 +40,6 @@ self.addEventListener('activate', (event) => {
                 })
             );
         }).then(() => {
-            // This tells all open tabs to use the new SW immediately
             return self.clients.claim();
         })
     );
@@ -52,7 +50,6 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
         caches.match(event.request)
             .then((response) => {
-                // Return the cached file if found, otherwise fetch from network
                 return response || fetch(event.request);
             })
     );
