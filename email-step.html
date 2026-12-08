@@ -132,75 +132,93 @@
     </div>
 
     <script>
-                       // 1. CLEAR DATA ON REFRESH ONLY
-        if (performance.getEntriesByType("navigation")[0].type === "reload") {
-            sessionStorage.clear();
+             
+        // 1. ROBUST DATA LOADING (Fixes the mobile memory kill)
+        function loadSavedEmail() {
+            const savedEmail = localStorage.getItem('allepeed_email');
+            if (savedEmail) {
+                document.getElementById('email').value = savedEmail;
+            }
         }
 
-        // 2. LOAD SAVED EMAIL
-        window.onload = function() {
-            if (sessionStorage.getItem('allepeed_email')) {
-                document.getElementById('email').value = sessionStorage.getItem('allepeed_email');
-            }
-            // We intentionally DO NOT load passwords
-        };
+        // Run when page loads normally
+        document.addEventListener('DOMContentLoaded', loadSavedEmail);
+        // Run when page is restored from mobile "Back" button
+        window.addEventListener('pageshow', loadSavedEmail);
 
-        // 3. SAVE EMAIL ON TYPING
-        document.getElementById('email').addEventListener('input', function(e) {
-            sessionStorage.setItem('allepeed_email', e.target.value);
+        // 2. SAVE EMAIL INSTANTLY ON TYPING AND ON BLUR
+        const emailInput = document.getElementById('email');
+        
+        emailInput.addEventListener('input', function(e) {
+            localStorage.setItem('allepeed_email', e.target.value);
             clearError('email');
         });
 
+        // Save the second they tap out of the box
+        emailInput.addEventListener('blur', function(e) {
+            localStorage.setItem('allepeed_email', e.target.value);
+        });
+        
+        // 3. CLEAR ERRORS ON TYPING (Password is NOT saved for security)
         document.getElementById('password').addEventListener('input', function() { clearError('password'); });
-        document.getElementById('confirm-password').addEventListener('input', function() { clearError('confirm-password'); });
+        document.getElementById('confirm-password').addEventListener('input', function() { clearError('confirm'); });
 
-        // 4. TOGGLE PASSWORD VISIBILITY
+        // 4. PASSWORD VISIBILITY TOGGLE
         function togglePassword(inputId, icon) {
             const input = document.getElementById(inputId);
-            if (input.type === "password") {
-                input.type = "text";
-                icon.classList.remove("fa-eye");
-                icon.classList.add("fa-eye-slash");
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
             } else {
-                input.type = "password";
-                icon.classList.remove("fa-eye-slash");
-                icon.classList.add("fa-eye");
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
             }
         }
 
-        // 5. VALIDATION
+        // 5. SECURE VALIDATION LOGIC
         function validateAndNext() {
             let isValid = true;
+            
             const email = document.getElementById('email').value.trim();
             const password = document.getElementById('password').value;
-            const confirmPassword = document.getElementById('confirm-password').value;
+            const confirm = document.getElementById('confirm-password').value;
 
+            // Email Regex
             const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            if (!email || !emailRegex.test(email)) { showError('email'); isValid = false; }
-            if (password.length < 8) { showError('password'); isValid = false; }
-            if (password !== confirmPassword) {
+            if (!email || !emailRegex.test(email)) {
+                showError('email');
+                isValid = false;
+            }
+
+            // Password length
+            if (password.length < 8) {
+                showError('password');
+                isValid = false;
+            }
+
+            // Password match
+            if (password !== confirm) {
+                showError('confirm');
                 document.getElementById('confirm-error').innerText = "Passwords do not match.";
-                showError('confirm-password');
                 isValid = false;
             }
 
             if (isValid) {
-                alert("Validation passed! Ready to connect to Python backend next.");
+                alert("Validation Passed! Next step will connect to the Python Backend.");
+                window.userPassword = password; // Store in RAM temporarily, NOT localStorage
             }
         }
 
         function showError(fieldId) {
-            const input = document.getElementById(fieldId);
-            const errorDiv = document.getElementById(fieldId === 'confirm-password' ? 'confirm-error' : fieldId + '-error');
-            input.classList.add('error');
-            errorDiv.classList.add('show');
+            document.getElementById(fieldId).classList.add('error');
+            document.getElementById(fieldId + '-error').classList.add('show');
         }
 
         function clearError(fieldId) {
-            const input = document.getElementById(fieldId);
-            const errorDiv = document.getElementById(fieldId === 'confirm-password' ? 'confirm-error' : fieldId + '-error');
-            input.classList.remove('error');
-            errorDiv.classList.remove('show');
+            document.getElementById(fieldId).classList.remove('error');
+            document.getElementById(fieldId + '-error').classList.remove('show');
         }
     </script>
     <script src="sw-register.js"></script>

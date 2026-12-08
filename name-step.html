@@ -130,50 +130,77 @@
     </div>
 
     <script>
-                   // 1. CLEAR DATA ON REFRESH ONLY (Not on navigation)
-        // This checks if the user manually pressed Refresh/Reload
-        if (performance.getEntriesByType("navigation")[0].type === "reload") {
-            sessionStorage.clear();
+              
+        // 1. ROBUST DATA LOADING (Fixes the phone clearing data bug)
+        function loadSavedData() {
+            const savedName = localStorage.getItem('allepeed_username');
+            const savedAge = localStorage.getItem('allepeed_age');
+            const savedGender = localStorage.getItem('allepeed_gender');
+
+            if (savedName) document.getElementById('username').value = savedName;
+            if (savedAge) document.getElementById('age').value = savedAge;
+            if (savedGender) document.getElementById('gender').value = savedGender;
         }
 
-        // 2. LOAD SAVED DATA (Uses sessionStorage)
-        window.onload = function() {
-            if (sessionStorage.getItem('allepeed_username')) document.getElementById('username').value = sessionStorage.getItem('allepeed_username');
-            if (sessionStorage.getItem('allepeed_age')) document.getElementById('age').value = sessionStorage.getItem('allepeed_age');
-            if (sessionStorage.getItem('allepeed_gender')) document.getElementById('gender').value = sessionStorage.getItem('allepeed_gender');
-        };
+        // Run when page loads normally
+        document.addEventListener('DOMContentLoaded', loadSavedData);
+        // Run when page is restored from mobile "Back" button
+        window.addEventListener('pageshow', loadSavedData);
 
-        // 3. SAVE DATA ON TYPING
-        document.getElementById('username').addEventListener('input', function(e) {
-            sessionStorage.setItem('allepeed_username', e.target.value);
+        // 2. SAVE DATA INSTANTLY ON TYPING AND ON BLUR (Leaving the box)
+        const usernameInput = document.getElementById('username');
+        const ageInput = document.getElementById('age');
+        const genderInput = document.getElementById('gender');
+
+        usernameInput.addEventListener('input', function(e) {
+            localStorage.setItem('allepeed_username', e.target.value);
             clearError('username');
         });
-        document.getElementById('age').addEventListener('input', function(e) {
-            sessionStorage.setItem('allepeed_age', e.target.value);
+        usernameInput.addEventListener('blur', function(e) {
+            localStorage.setItem('allepeed_username', e.target.value);
+        });
+
+        ageInput.addEventListener('input', function(e) {
+            localStorage.setItem('allepeed_age', e.target.value);
             clearError('age');
         });
-        document.getElementById('gender').addEventListener('change', function(e) {
-            sessionStorage.setItem('allepeed_gender', e.target.value);
+        ageInput.addEventListener('blur', function(e) {
+            localStorage.setItem('allepeed_age', e.target.value);
+        });
+
+        genderInput.addEventListener('change', function(e) {
+            localStorage.setItem('allepeed_gender', e.target.value);
             clearError('gender');
         });
 
-        // 4. VALIDATION LOGIC
+        // 3. SECURE VALIDATION LOGIC
         function validateAndNext() {
             let isValid = true;
+            
             const username = document.getElementById('username').value.trim();
             const ageValue = document.getElementById('age').value.trim();
             const age = parseInt(ageValue);
             const gender = document.getElementById('gender').value;
 
-            if (!username) { showError('username'); isValid = false; }
+            if (!username) {
+                showError('username');
+                isValid = false;
+            }
+
+            // Age Security Check: Must be a number between 13 and 100
             if (!ageValue || isNaN(age) || age < 13 || age > 100) {
                 showError('age');
                 document.getElementById('age-error').innerText = "Age must be between 13 and 100.";
                 isValid = false;
             }
-            if (!gender) { showError('gender'); isValid = false; }
+
+            if (!gender) {
+                showError('gender');
+                isValid = false;
+            }
 
             if (isValid) {
+                // Proceed to Email Step
                 window.location.href = 'email-step.html';
             }
         }
@@ -188,6 +215,7 @@
             document.getElementById(fieldId + '-error').classList.remove('show');
         }
     </script>
-    <script src="sw-register.js"></script>
+</body>
+</html>
 </body>
 </html>

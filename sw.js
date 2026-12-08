@@ -1,11 +1,11 @@
 // 1. BUMP THIS VERSION NUMBER WITH EVERY NEW DEPLOYMENT
-// We'll use a simple timestamp or a manual version like 'v1.1.0'
-const CACHE_VERSION = 'allepeed-v1.0.2';  // Change to v1.0.2, v1.0.3, etc. // <-- CHANGE THIS ON EVERY UPDATE
+const CACHE_VERSION = 'allepeed-v1.0.2'; // CHANGED TO v1.0.2
 const CACHE_ASSETS = [
     '/',
     '/index.html',
     '/app.html',
     '/name-step.html',
+    '/email-step.html', // <--- ADDED THIS!
     '/style.css',
     '/manifest.json',
     '/images/dc7d4e8d-a294-468f-a5e6-976221b2639b.png'
