@@ -1,56 +1,50 @@
-// 1. BUMP THIS VERSION NUMBER WITH EVERY NEW DEPLOYMENT
-const CACHE_VERSION = 'allepeed-v1.0.3'; // Bumped to v1.0.3
-const CACHE_ASSETS = [
-    '/',
-    '/index.html',
-    '/app.html',
-    '/name-step.html',
-    '/email-step.html',
-    '/bio-intro.html', // <--- ADDED BIO INTRO HERE
-    '/style.css',
-    '/manifest.json',
-    '/images/dc7d4e8d-a294-468f-a5e6-976221b2639b.png'
+const CACHE_NAME = 'allepeed-v6'; // WE BUMPED THE VERSION
+const ASSETS = [
+  './',
+  './index.html',
+  './app.html',
+  './name-step.html',
+  './email-step.html',
+  './bio-intro.html', // Added the new page
+  './style.css',
+  './manifest.json'
 ];
 
-// 2. Install Event: The browser downloads the new files
-self.addEventListener('install', (event) => {
-    console.log('SW: Installing new version...');
-    event.waitUntil(
-        caches.open(CACHE_VERSION)
-            .then((cache) => {
-                return cache.addAll(CACHE_ASSETS);
-            })
-            .then(() => {
-                return self.skipWaiting();
-            })
-    );
+self.addEventListener('install', (e) => {
+  self.skipWaiting(); 
+  e.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
+  );
 });
 
-// 3. Activate Event: The new SW takes control
-self.addEventListener('activate', (event) => {
-    console.log('SW: Activating new version...');
-    event.waitUntil(
-        caches.keys().then((cacheNames) => {
-            return Promise.all(
-                cacheNames.map((cacheName) => {
-                    if (cacheName !== CACHE_VERSION) {
-                        console.log('SW: Deleting old cache:', cacheName);
-                        return caches.delete(cacheName);
-                    }
-                })
-            );
-        }).then(() => {
-            return self.clients.claim();
-        })
-    );
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches.keys().then((keyList) => {
+      return Promise.all(keyList.map((key) => {
+        if (key !== CACHE_NAME) return caches.delete(key);
+      }));
+    })
+  );
 });
 
-// 4. Fetch Event: Serve files from the cache
-self.addEventListener('fetch', (event) => {
-    event.respondWith(
-        caches.match(event.request)
-            .then((response) => {
-                return response || fetch(event.request);
-            })
+self.addEventListener('fetch', (e) => {
+  // NETWORK FIRST for HTML pages (Always get the newest page)
+  if (e.request.mode === 'navigate') {
+    e.respondWith(
+      fetch(e.request).then((response) => {
+        return caches.open(CACHE_NAME).then((cache) => {
+          cache.put(e.request, response.clone());
+          return response;
+        });
+      }).catch(() => {
+        // If offline, fall back to cache
+        return caches.match(e.request);
+      })
     );
+  } else {
+    // CACHE FIRST for images and css (Load faster)
+    e.respondWith(
+      caches.match(e.request).then((response) => response || fetch(e.request))
+    );
+  }
 });
