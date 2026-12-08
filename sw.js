@@ -1,4 +1,4 @@
-const CACHE_NAME = 'allepeed-v6'; // WE BUMPED THE VERSION
+const CACHE_NAME = 'allepeed-v7'; // WE BUMPED THE VERSION
 const ASSETS = [
   './',
   './index.html',
