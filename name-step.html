@@ -26,189 +26,65 @@
             --text-muted: #6B7280;
             --green-gradient: linear-gradient(135deg, #059669 0%, #10B981 100%);
             --border-color: #E5E7EB;
-            --input-bg: #F3F4F6; /* Nice soft grey for inputs */
+            --input-bg: #F3F4F6;
             --error-red: #EF4444;
         }
 
-        /* BULLETPROOF PWA LAYOUT */
         html, body {
-            margin: 0;
-            padding: 0;
-            height: 100%;
-            width: 100%;
-            overflow: hidden;
-            background-color: var(--bg-cream);
-            position: fixed;
-            top: 0;
-            left: 0;
+            margin: 0; padding: 0; height: 100%; width: 100%;
+            overflow: hidden; background-color: var(--bg-cream);
+            position: fixed; top: 0; left: 0;
         }
 
         * { box-sizing: border-box; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
         
         .app-container {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            flex-direction: column;
-            padding: 24px;
-            padding-bottom: calc(24px + env(safe-area-inset-bottom));
+            position: absolute; inset: 0; display: flex; flex-direction: column;
+            padding: 24px; padding-bottom: calc(24px + env(safe-area-inset-bottom));
         }
 
-        /* --- HEADER (Top Left) --- */
-        .app-header {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 40px;
-            flex-shrink: 0;
-        }
+        .app-header { display: flex; align-items: center; gap: 10px; margin-bottom: 40px; flex-shrink: 0; }
+        .app-header img { width: 32px; height: 32px; object-fit: contain; }
+        .app-header span { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; color: var(--text-dark); }
 
-        .app-header img {
-            width: 32px;
-            height: 32px;
-            object-fit: contain;
-        }
+        .form-container { flex: 1; display: flex; flex-direction: column; gap: 20px; }
+        .input-group { display: flex; flex-direction: column; gap: 8px; width: 100%; }
 
-        .app-header span {
-            font-size: 22px;
-            font-weight: 800;
-            letter-spacing: -0.5px;
-            color: var(--text-dark);
-        }
-
-        /* --- FORM AREA --- */
-        .form-container {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .input-group {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            width: 100%;
-        }
-
-        /* The Beautiful Curvy Boxes */
         .curvy-input {
-            width: 100%;
-            padding: 18px 20px;
-            border-radius: 50px; /* Super curvy edges */
-            border: 2px solid transparent;
-            background-color: var(--input-bg);
-            font-size: 16px;
-            font-weight: 500;
-            color: var(--text-dark);
-            outline: none;
-            transition: all 0.3s ease;
+            width: 100%; padding: 18px 20px; border-radius: 50px;
+            border: 2px solid transparent; background-color: var(--input-bg);
+            font-size: 16px; font-weight: 500; color: var(--text-dark);
+            outline: none; transition: all 0.3s ease;
         }
 
-        .curvy-input::placeholder {
-            color: #9CA3AF;
-            font-weight: 400;
-        }
-
-        .curvy-input:focus {
-            border-color: var(--green-gradient);
-            background-color: #FFFFFF;
-            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.1);
-        }
-
-        /* Error State */
-        .curvy-input.error {
-            border-color: var(--error-red);
-            background-color: #FEF2F2;
-        }
+        .curvy-input::placeholder { color: #9CA3AF; font-weight: 400; }
+        .curvy-input:focus { border-color: var(--green-gradient); background-color: #FFFFFF; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.1); }
+        .curvy-input.error { border-color: var(--error-red); background-color: #FEF2F2; }
 
         .error-text {
-            color: var(--error-red);
-            font-size: 12px;
-            font-weight: 600;
-            margin-left: 20px;
-            display: none; /* Hidden by default */
+            color: var(--error-red); font-size: 12px; font-weight: 600; margin-left: 20px;
+            display: none; 
         }
+        .error-text.show { display: block; }
 
-        .error-text.show {
-            display: block;
-        }
-
-        /* Row for Age and Gender */
-        .row {
-            display: flex;
-            gap: 16px;
-        }
-
-        .row .input-group {
-            flex: 1; /* Takes up equal space */
-        }
+        .row { display: flex; gap: 16px; }
+        .row .input-group { flex: 1; }
 
         select.curvy-input {
-            appearance: none; /* Removes default browser arrow */
+            appearance: none;
             background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
-            background-repeat: no-repeat;
-            background-position: right 20px center;
-            background-size: 16px;
+            background-repeat: no-repeat; background-position: right 20px center; background-size: 16px;
         }
 
-        /* --- BOTTOM BUTTONS --- */
-        .bottom-actions {
-            display: flex;
-            justify-content: space-between;
-            gap: 16px;
-            margin-top: auto;
-            flex-shrink: 0;
-            padding-top: 20px;
-        }
-
-        .btn {
-            padding: 18px;
-            border-radius: 50px;
-            font-size: 16px;
-            font-weight: 700;
-            cursor: pointer;
-            border: none;
-            transition: transform 0.2s;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 48%;
-        }
-
+        .bottom-actions { display: flex; justify-content: space-between; gap: 16px; margin-top: auto; flex-shrink: 0; padding-top: 20px; }
+        .btn { padding: 18px; border-radius: 50px; font-size: 16px; font-weight: 700; cursor: pointer; border: none; transition: transform 0.2s; display: flex; justify-content: center; align-items: center; width: 48%; }
         .btn:active { transform: scale(0.97); }
+        .btn-secondary { background: #FFFFFF; color: var(--text-dark); border: 1px solid var(--border-color); }
+        .btn-primary { background: var(--green-gradient); color: white; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25); }
 
-        .btn-secondary {
-            background: #FFFFFF;
-            color: var(--text-dark);
-            border: 1px solid var(--border-color);
-        }
-
-        .btn-primary {
-            background: var(--green-gradient);
-            color: white;
-            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25);
-        }
-
-        /* For PC screens */
         @media (min-width: 600px) {
-            body {
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                background-color: #E5E7EB;
-            }
-            .app-container {
-                position: relative;
-                inset: auto;
-                width: 100%;
-                max-width: 400px;
-                height: 85vh;
-                background-color: var(--bg-cream);
-                border-radius: 30px;
-                box-shadow: 0 20px 50px rgba(0,0,0,0.1);
-                padding-bottom: 24px;
-            }
+            body { display: flex; justify-content: center; align-items: center; background-color: #E5E7EB; }
+            .app-container { position: relative; inset: auto; width: 100%; max-width: 400px; height: 85vh; background-color: var(--bg-cream); border-radius: 30px; box-shadow: 0 20px 50px rgba(0,0,0,0.1); padding-bottom: 24px; }
         }
     </style>
 </head>
@@ -216,26 +92,22 @@
 
     <div class="app-container">
         
-        <!-- Top Left Logo -->
         <header class="app-header">
             <img src="images/dc7d4e8d-a294-468f-a5e6-976221b2639b.png" alt="Logo" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3069/3069172.png'">
             <span>allepeed</span>
         </header>
 
-        <!-- Form -->
         <div class="form-container">
-            
-            <!-- Username -->
             <div class="input-group">
-                <input type="text" id="username" class="curvy-input" placeholder="Username (Use nickname, e.g., Tommy_IL)">
+                <input type="text" id="username" class="curvy-input" placeholder="Username (Use nickname, e.g., Tommy_IL)" maxlength="30">
                 <span class="error-text" id="username-error">Please enter a username.</span>
             </div>
 
-            <!-- Age & Gender Row -->
             <div class="row">
                 <div class="input-group">
-                    <input type="number" id="age" class="curvy-input" placeholder="Age">
-                    <span class="error-text" id="age-error">Required.</span>
+                    <!-- Added min and max to restrict standard browser arrows -->
+                    <input type="number" id="age" class="curvy-input" placeholder="Age" min="13" max="100" onkeypress="return event.charCode >= 48 && event.charCode <= 57">
+                    <span class="error-text" id="age-error">Must be 13-100.</span>
                 </div>
                 <div class="input-group">
                     <select id="gender" class="curvy-input">
@@ -248,10 +120,8 @@
                     <span class="error-text" id="gender-error">Required.</span>
                 </div>
             </div>
-
         </div>
 
-        <!-- Bottom Actions -->
         <div class="bottom-actions">
             <button class="btn btn-secondary" onclick="window.location.href='app.html'">Back</button>
             <button class="btn btn-primary" onclick="validateAndNext()">Next</button>
@@ -260,20 +130,14 @@
     </div>
 
     <script>
-        // 1. LOAD SAVED DATA (Prevents losing info when going back)
+        // 1. LOAD SAVED DATA
         window.onload = function() {
-            if (localStorage.getItem('allepeed_username')) {
-                document.getElementById('username').value = localStorage.getItem('allepeed_username');
-            }
-            if (localStorage.getItem('allepeed_age')) {
-                document.getElementById('age').value = localStorage.getItem('allepeed_age');
-            }
-            if (localStorage.getItem('allepeed_gender')) {
-                document.getElementById('gender').value = localStorage.getItem('allepeed_gender');
-            }
+            if (localStorage.getItem('allepeed_username')) document.getElementById('username').value = localStorage.getItem('allepeed_username');
+            if (localStorage.getItem('allepeed_age')) document.getElementById('age').value = localStorage.getItem('allepeed_age');
+            if (localStorage.getItem('allepeed_gender')) document.getElementById('gender').value = localStorage.getItem('allepeed_gender');
         };
 
-        // 2. SAVE DATA ON TYPING (Silent auto-save)
+        // 2. SAVE DATA ON TYPING
         document.getElementById('username').addEventListener('input', function(e) {
             localStorage.setItem('allepeed_username', e.target.value);
             clearError('username');
@@ -287,35 +151,38 @@
             clearError('gender');
         });
 
-        // 3. VALIDATION LOGIC
+        // 3. SECURE VALIDATION LOGIC
         function validateAndNext() {
             let isValid = true;
             
             const username = document.getElementById('username').value.trim();
-            const age = document.getElementById('age').value.trim();
+            const ageValue = document.getElementById('age').value.trim();
+            const age = parseInt(ageValue);
             const gender = document.getElementById('gender').value;
 
             if (!username) {
                 showError('username');
                 isValid = false;
             }
-            if (!age) {
+
+            // Age Security Check: Must be a number between 13 and 100
+            if (!ageValue || isNaN(age) || age < 13 || age > 100) {
                 showError('age');
+                document.getElementById('age-error').innerText = "Age must be between 13 and 100.";
                 isValid = false;
             }
+
             if (!gender) {
                 showError('gender');
                 isValid = false;
             }
 
             if (isValid) {
-                // If everything is filled, proceed to the next step!
-                // In the future, this will point to email-step.html
+                // If everything is filled and safe, proceed to the next step!
                 alert("Success! Moving to Email & Password step.");
             }
         }
 
-        // Helper functions for errors
         function showError(fieldId) {
             document.getElementById(fieldId).classList.add('error');
             document.getElementById(fieldId + '-error').classList.add('show');
