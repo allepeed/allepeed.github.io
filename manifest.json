@@ -1,0 +1,20 @@
+{
+  "name": "Allepeed",
+  "short_name": "Allepeed",
+  "start_url": "app.html",
+  "display": "standalone",
+  "background_color": "#FDFBF7",
+  "theme_color": "#FDFBF7",
+  "icons": [
+    {
+      "src": "images/dc7d4e8d-a294-468f-a5e6-976221b2639b.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "images/dc7d4e8d-a294-468f-a5e6-976221b2639b.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
