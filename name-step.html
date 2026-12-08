@@ -130,31 +130,35 @@
     </div>
 
     <script>
-        // 1. LOAD SAVED DATA
+                // 1. REFRESH PROTECTION: If the user refreshes, wipe everything
+        if (performance.navigation.type === 1) {
+            sessionStorage.clear();
+        }
+
+        // 2. LOAD SAVED DATA (Uses sessionStorage now)
         window.onload = function() {
-            if (localStorage.getItem('allepeed_username')) document.getElementById('username').value = localStorage.getItem('allepeed_username');
-            if (localStorage.getItem('allepeed_age')) document.getElementById('age').value = localStorage.getItem('allepeed_age');
-            if (localStorage.getItem('allepeed_gender')) document.getElementById('gender').value = localStorage.getItem('allepeed_gender');
+            if (sessionStorage.getItem('allepeed_username')) document.getElementById('username').value = sessionStorage.getItem('allepeed_username');
+            if (sessionStorage.getItem('allepeed_age')) document.getElementById('age').value = sessionStorage.getItem('allepeed_age');
+            if (sessionStorage.getItem('allepeed_gender')) document.getElementById('gender').value = sessionStorage.getItem('allepeed_gender');
         };
 
-        // 2. SAVE DATA ON TYPING
+        // 3. SAVE DATA ON TYPING (Uses sessionStorage now)
         document.getElementById('username').addEventListener('input', function(e) {
-            localStorage.setItem('allepeed_username', e.target.value);
+            sessionStorage.setItem('allepeed_username', e.target.value);
             clearError('username');
         });
         document.getElementById('age').addEventListener('input', function(e) {
-            localStorage.setItem('allepeed_age', e.target.value);
+            sessionStorage.setItem('allepeed_age', e.target.value);
             clearError('age');
         });
         document.getElementById('gender').addEventListener('change', function(e) {
-            localStorage.setItem('allepeed_gender', e.target.value);
+            sessionStorage.setItem('allepeed_gender', e.target.value);
             clearError('gender');
         });
 
-        // 3. SECURE VALIDATION LOGIC
+        // 3. SECURE VALIDATION LOGIC (Keep this exactly the same)
         function validateAndNext() {
             let isValid = true;
-            
             const username = document.getElementById('username').value.trim();
             const ageValue = document.getElementById('age').value.trim();
             const age = parseInt(ageValue);
@@ -164,21 +168,17 @@
                 showError('username');
                 isValid = false;
             }
-
-            // Age Security Check: Must be a number between 13 and 100
             if (!ageValue || isNaN(age) || age < 13 || age > 100) {
                 showError('age');
                 document.getElementById('age-error').innerText = "Age must be between 13 and 100.";
                 isValid = false;
             }
-
             if (!gender) {
                 showError('gender');
                 isValid = false;
             }
 
             if (isValid) {
-                // If everything is filled and safe, proceed to the next step!
                 window.location.href = 'email-step.html';
             }
         }
