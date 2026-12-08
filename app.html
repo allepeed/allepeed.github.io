@@ -7,7 +7,7 @@
     <!-- PWA MAGIC -->
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default"> <!-- Changed to default -->
     <meta name="theme-color" content="#FDFBF7">
     <link rel="manifest" href="manifest.json">
 
@@ -28,27 +28,30 @@
             --border-color: #E5E7EB;
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+        /* THE FIX: Use 100% height, not 100vh or 100dvh */
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        * { box-sizing: border-box; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
         
         body { 
             background-color: var(--bg-cream); 
             color: var(--text-dark); 
-            /* Using dvh fixes the Android navigation bar bug */
-            height: 100dvh; 
             display: flex; 
             flex-direction: column;
-            overflow: hidden;
         }
 
         .app-container {
             flex: 1;
-            padding: 24px;
-            /* Safe area padding prevents buttons from hiding behind Android gestures */
-            padding-bottom: calc(24px + env(safe-area-inset-bottom));
             display: flex;
             flex-direction: column;
-            position: relative;
-            overflow-y: auto;
+            padding: 24px;
+            /* CRITICAL FIX: This ensures buttons never hide behind the Android navigation bar */
+            padding-bottom: calc(24px + env(safe-area-inset-bottom));
         }
 
         /* --- HEADER --- */
@@ -57,7 +60,7 @@
             flex-direction: column;
             gap: 20px;
             margin-bottom: 20px;
-            flex-shrink: 0; /* Prevents header from shrinking */
+            flex-shrink: 0; /* Prevents header from being squished */
         }
 
         .back-link {
@@ -91,13 +94,13 @@
 
         /* --- MIDDLE MESSAGE --- */
         .welcome-message {
-            flex: 1; /* This pushes the buttons down smoothly */
+            flex: 1; /* Pushes the buttons to the bottom */
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
-            margin-bottom: 40px;
+            margin-bottom: 20px;
         }
 
         .welcome-message h1 {
@@ -161,6 +164,7 @@
             color: var(--text-dark);
             border: 1px solid var(--border-color);
             box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+            width: 48%; /* Make them fit side by side */
         }
 
         /* For PC screens */
@@ -176,7 +180,6 @@
                 background-color: var(--bg-cream);
                 border-radius: 30px;
                 box-shadow: 0 20px 50px rgba(0,0,0,0.1);
-                flex: none;
                 padding-bottom: 24px; /* Reset safe area for desktop */
             }
         }
