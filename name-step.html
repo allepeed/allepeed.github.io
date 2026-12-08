@@ -130,19 +130,20 @@
     </div>
 
     <script>
-                // 1. REFRESH PROTECTION: If the user refreshes, wipe everything
-        if (performance.navigation.type === 1) {
+                   // 1. CLEAR DATA ON REFRESH ONLY (Not on navigation)
+        // This checks if the user manually pressed Refresh/Reload
+        if (performance.getEntriesByType("navigation")[0].type === "reload") {
             sessionStorage.clear();
         }
 
-        // 2. LOAD SAVED DATA (Uses sessionStorage now)
+        // 2. LOAD SAVED DATA (Uses sessionStorage)
         window.onload = function() {
             if (sessionStorage.getItem('allepeed_username')) document.getElementById('username').value = sessionStorage.getItem('allepeed_username');
             if (sessionStorage.getItem('allepeed_age')) document.getElementById('age').value = sessionStorage.getItem('allepeed_age');
             if (sessionStorage.getItem('allepeed_gender')) document.getElementById('gender').value = sessionStorage.getItem('allepeed_gender');
         };
 
-        // 3. SAVE DATA ON TYPING (Uses sessionStorage now)
+        // 3. SAVE DATA ON TYPING
         document.getElementById('username').addEventListener('input', function(e) {
             sessionStorage.setItem('allepeed_username', e.target.value);
             clearError('username');
@@ -156,7 +157,7 @@
             clearError('gender');
         });
 
-        // 3. SECURE VALIDATION LOGIC (Keep this exactly the same)
+        // 4. VALIDATION LOGIC
         function validateAndNext() {
             let isValid = true;
             const username = document.getElementById('username').value.trim();
@@ -164,19 +165,13 @@
             const age = parseInt(ageValue);
             const gender = document.getElementById('gender').value;
 
-            if (!username) {
-                showError('username');
-                isValid = false;
-            }
+            if (!username) { showError('username'); isValid = false; }
             if (!ageValue || isNaN(age) || age < 13 || age > 100) {
                 showError('age');
                 document.getElementById('age-error').innerText = "Age must be between 13 and 100.";
                 isValid = false;
             }
-            if (!gender) {
-                showError('gender');
-                isValid = false;
-            }
+            if (!gender) { showError('gender'); isValid = false; }
 
             if (isValid) {
                 window.location.href = 'email-step.html';
