@@ -46,7 +46,8 @@
         .app-header img { width: 32px; height: 32px; object-fit: contain; }
         .app-header span { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; color: var(--text-dark); }
 
-        .form-container { flex: 1; display: flex; flex-direction: column; gap: 20px; }
+        .form-container { flex: 1; display: flex; flex-direction: column; gap: 20px; margin: 0; }
+        
         .input-group { display: flex; flex-direction: column; gap: 8px; width: 100%; position: relative; }
 
         .curvy-input {
@@ -109,32 +110,33 @@
             <span>allepeed</span>
         </header>
 
-        <div class="form-container">
+        <form class="form-container" onsubmit="event.preventDefault(); validateAndNext();">
+            
             <div class="input-group">
                 <input type="text" id="email" class="curvy-input" placeholder="Email address" autocomplete="off">
-                <!-- Notice id="email-error" -->
                 <span class="error-text" id="email-error">Please enter a valid email address.</span>
             </div>
 
             <div class="input-group">
-                <input type="password" id="password" class="curvy-input" placeholder="Password (Min 8 chars)">
+                <!-- Added autocomplete="new-password" here -->
+                <input type="password" id="password" class="curvy-input" placeholder="Password (Min 8 chars)" autocomplete="new-password">
                 <i class="fa-solid fa-eye toggle-password" onclick="togglePassword('password', this)"></i>
-                <!-- Notice id="password-error" -->
                 <span class="error-text" id="password-error">Password must be at least 8 characters.</span>
             </div>
 
             <div class="input-group">
-                <input type="password" id="confirm-password" class="curvy-input" placeholder="Confirm password" onkeydown="if(event.key==='Enter') validateAndNext()">
+                <!-- Added autocomplete="new-password" here -->
+                <input type="password" id="confirm-password" class="curvy-input" placeholder="Confirm password" autocomplete="new-password">
                 <i class="fa-solid fa-eye toggle-password" onclick="togglePassword('confirm-password', this)"></i>
-                <!-- Notice id="confirm-password-error" (I fixed this to match the input ID) -->
                 <span class="error-text" id="confirm-password-error">Passwords do not match.</span>
             </div>
-        </div>
 
-        <div class="bottom-actions">
-            <button type="button" class="btn btn-secondary" onclick="window.location.href='name-step.html'">Back</button>
-            <button type="button" class="btn btn-primary" onclick="validateAndNext()">Next</button>
-        </div>
+            <div class="bottom-actions">
+                <button type="button" class="btn btn-secondary" onclick="window.location.href='name-step.html'">Back</button>
+                <button type="submit" class="btn btn-primary">Next</button>
+            </div>
+
+        </form>
 
     </div>
 
@@ -155,7 +157,6 @@
         });
         
         document.getElementById('password').addEventListener('input', function() { clearError('password'); });
-        // FIXED: calling clearError with 'confirm-password'
         document.getElementById('confirm-password').addEventListener('input', function() { clearError('confirm-password'); });
 
         function togglePassword(inputId, icon) {
@@ -190,7 +191,6 @@
             }
 
             if (password !== confirm) {
-                // FIXED: calling showError with 'confirm-password'
                 showError('confirm-password');
                 isValid = false;
             }
@@ -203,7 +203,6 @@
             window.location.href = 'bio-intro.html';
         }
 
-        // These functions now perfectly match the HTML IDs
         function showError(fieldId) {
             const input = document.getElementById(fieldId);
             input.classList.add('error');
