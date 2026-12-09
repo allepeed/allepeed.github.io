@@ -3,21 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    
-    <!-- PWA MAGIC -->
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="theme-color" content="#FDFBF7">
-    <link rel="manifest" href="manifest.json">
-
-    <title>Bio Setup - Allepeed</title>
-    
+    <title>Allepeed - Bio Consent</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
     <style>
         :root {
             --bg-cream: #FDFBF7;
@@ -25,236 +15,52 @@
             --text-muted: #6B7280;
             --green-gradient: linear-gradient(135deg, #059669 0%, #10B981 100%);
             --border-color: #E5E7EB;
-            --error-red: #EF4444;
         }
-
-        html, body {
-            margin: 0; padding: 0; height: 100%; width: 100%;
-            overflow: hidden; background-color: var(--bg-cream);
-            position: fixed; top: 0; left: 0;
-        }
-
+        html, body { margin: 0; padding: 0; height: 100%; width: 100%; overflow: hidden; background-color: var(--bg-cream); position: fixed; top: 0; left: 0; }
         * { box-sizing: border-box; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
-        
-        .app-container {
-            position: absolute; inset: 0; display: flex; flex-direction: column;
-            padding: 24px; padding-bottom: calc(24px + env(safe-area-inset-bottom));
-        }
-
-        .app-header { display: flex; align-items: center; gap: 10px; margin-bottom: 40px; flex-shrink: 0; }
-        .app-header img { width: 32px; height: 32px; object-fit: contain; }
-        .app-header span { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; color: var(--text-dark); }
-
-        /* --- MAIN CONTENT --- */
-        .bio-content {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            padding-top: 20px;
-        }
-
-        .bio-message {
-            margin-bottom: 30px;
-        }
-
-        .bio-message h2 {
-            font-size: 24px;
-            font-weight: 800;
-            margin-bottom: 12px;
-            color: var(--text-dark);
-        }
-
-        .bio-message p {
-            font-size: 15px;
-            color: var(--text-muted);
-            line-height: 1.6;
-        }
-
-        /* --- ACCEPT / DECLINE BUTTONS --- */
-        .bio-actions {
-            display: flex;
-            gap: 16px;
-            margin-bottom: 40px;
-        }
-
-        .btn {
-            padding: 16px;
-            border-radius: 50px;
-            font-size: 16px;
-            font-weight: 700;
-            cursor: pointer;
-            border: none;
-            transition: transform 0.2s;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex: 1; /* Makes them equal width */
-        }
-
+        .app-container { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 30px 24px; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+        .header { display: flex; align-items: center; margin-bottom: 50px; }
+        .logo-group { display: flex; align-items: center; gap: 8px; font-size: 22px; font-weight: 800; color: var(--text-dark); letter-spacing: -0.5px; }
+        .logo-group img { width: 28px; height: 28px; object-fit: contain; }
+        .content { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+        .title { font-size: 28px; font-weight: 800; color: var(--text-dark); margin-bottom: 16px; }
+        .subtitle { font-size: 16px; color: var(--text-muted); line-height: 1.6; margin-bottom: 40px; }
+        .actions { display: flex; gap: 16px; margin-bottom: 20px; }
+        .btn { flex: 1; padding: 18px; border-radius: 50px; font-size: 16px; font-weight: 700; cursor: pointer; border: none; transition: transform 0.2s; }
         .btn:active { transform: scale(0.97); }
-
-        .btn-primary {
-            background: var(--green-gradient);
-            color: white;
-            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25);
-        }
-
-        .btn-secondary {
-            background: #FFFFFF;
-            color: var(--text-dark);
-            border: 1px solid var(--border-color);
-        }
-
-        /* --- BACK BUTTON (Bottom Left) --- */
-        .bottom-actions {
-            margin-top: auto;
-            display: flex;
-            justify-content: flex-start;
-            flex-shrink: 0;
-        }
-
-        .btn-back {
-            padding: 14px 28px;
-            border-radius: 50px;
-            font-size: 15px;
-            font-weight: 600;
-            background: #FFFFFF;
-            color: var(--text-dark);
-            border: 1px solid var(--border-color);
-            cursor: pointer;
-        }
-
-        /* --- MODAL (POP-UP) --- */
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.5);
-            display: none; /* Hidden by default */
-            justify-content: center;
-            align-items: center;
-            padding: 24px;
-            z-index: 1000;
-        }
-
-        .modal-overlay.active {
-            display: flex;
-        }
-
-        .modal-box {
-            background: var(--bg-cream);
-            width: 100%;
-            max-width: 350px;
-            border-radius: 24px;
-            padding: 30px 24px;
-            text-align: center;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-        }
-
-        .modal-box h3 {
-            font-size: 20px;
-            font-weight: 800;
-            color: var(--text-dark);
-            margin-bottom: 12px;
-        }
-
-        .modal-box p {
-            font-size: 14px;
-            color: var(--text-muted);
-            line-height: 1.5;
-            margin-bottom: 24px;
-        }
-
-        .modal-actions {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .modal-actions .btn {
-            width: 100%;
-            flex: none;
-        }
-
-        .btn-danger {
-            background: var(--error-red);
-            color: white;
-        }
-
-        /* For PC screens */
+        .btn-secondary { background: #FFFFFF; color: var(--text-dark); border: 2px solid var(--border-color); }
+        .btn-primary { background: var(--green-gradient); color: white; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25); }
+        .bottom-actions { margin-top: auto; }
+        .btn-back { padding: 14px 28px; border-radius: 50px; background: #FFFFFF; color: var(--text-dark); border: 2px solid var(--border-color); font-size: 15px; font-weight: 700; cursor: pointer; }
         @media (min-width: 600px) {
             body { display: flex; justify-content: center; align-items: center; background-color: #E5E7EB; }
-            .app-container { position: relative; inset: auto; width: 100%; max-width: 400px; height: 85vh; background-color: var(--bg-cream); border-radius: 30px; box-shadow: 0 20px 50px rgba(0,0,0,0.1); padding-bottom: 24px; }
+            .app-container { position: relative; inset: auto; width: 100%; max-width: 420px; height: 85vh; background-color: var(--bg-cream); border-radius: 30px; box-shadow: 0 20px 50px rgba(0,0,0,0.1); padding-bottom: 24px; }
         }
     </style>
 </head>
 <body>
-
     <div class="app-container">
-        
-        <!-- Header -->
-        <header class="app-header">
-            <img src="images/dc7d4e8d-a294-468f-a5e6-976221b2639b.png" alt="Logo" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3069/3069172.png'">
-            <span>allepeed</span>
+        <header class="header">
+            <div class="logo-group">
+                <img src="images/dc7d4e8d-a294-468f-a5e6-976221b2639b.png" alt="Logo" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3069/3069172.png'">
+                <span>allepeed</span>
+            </div>
         </header>
 
-        <!-- Main Content -->
-        <div class="bio-content">
-            <div class="bio-message">
-                <h2>Your Bio Matters</h2>
-                <p>To personalize your experience and help our system understand your unique patterns, we need to ask a few questions about your daydreaming routines. This data stays private on your device and helps us tailor the grounding techniques specifically for you.</p>
-            </div>
+        <div class="content">
+            <div class="title">Your Bio Matters</div>
+            <div class="subtitle">To personalize your experience and help our system understand your unique patterns, we need to ask a few questions about your daydreaming routines. This data stays private on your device and helps us tailor the grounding techniques specifically for you.</div>
 
-            <!-- Accept / Decline Buttons (Just below the message) -->
-            <div class="bio-actions">
-                <button class="btn btn-secondary" onclick="openDeclineModal()">Decline</button>
-                <button class="btn btn-primary" onclick="acceptBio()">Accept</button>
+            <div class="actions">
+                <button class="btn btn-secondary" onclick="window.location.href='email-step.html'">Decline</button>
+                <!-- This button links to the questions file -->
+                <button class="btn btn-primary" onclick="window.location.href='bio-questions.html'">Accept</button>
             </div>
         </div>
 
-        <!-- Bottom Left Back Button -->
         <div class="bottom-actions">
             <button class="btn-back" onclick="window.location.href='email-step.html'">Go back</button>
         </div>
-
     </div>
-
-    <!-- DECLINE CONSEQUENCE MODAL -->
-    <div class="modal-overlay" id="decline-modal">
-        <div class="modal-box">
-            <h3>Are you sure?</h3>
-            <p>If you decline, Allepeed will not know what your Maladaptive Daydreaming looks like. The app may not be as effective, and you will miss out on personalized grounding tools.</p>
-            <div class="modal-actions">
-                <button class="btn btn-secondary" onclick="closeDeclineModal()">Cancel</button>
-                <button class="btn btn-danger" onclick="confirmDecline()">Yes, I understand & continue</button>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        // 1. Open and Close Modal
-        function openDeclineModal() {
-            document.getElementById('decline-modal').classList.add('active');
-        }
-
-        function closeDeclineModal() {
-            document.getElementById('decline-modal').classList.remove('active');
-        }
-
-        // 2. Accept Logic
-        function acceptBio() {
-            // In the future, this will go to bio-question-1.html
-            alert("Great! The bio questions will appear here in the next update.");
-        }
-
-        // 3. Decline Logic
-        function confirmDecline() {
-            closeDeclineModal();
-            // Show a fake "App Dashboard" alert as requested
-            setTimeout(() => {
-                alert("You have skipped the bio. Welcome to the Allepeed App Dashboard! (This is where the main app will open)");
-                // In the future, this would be: window.location.href='dashboard.html';
-            }, 300);
-        }
-    </script>
 </body>
 </html>
