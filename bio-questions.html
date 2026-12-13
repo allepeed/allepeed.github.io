@@ -40,7 +40,6 @@
             padding: 30px 24px; padding-bottom: calc(24px + env(safe-area-inset-bottom));
         }
 
-        /* --- HEADER WITH GLASS TUBE --- */
         .header {
             display: flex;
             align-items: center;
@@ -63,7 +62,6 @@
             object-fit: contain;
         }
 
-        /* THE GLASS TUBE */
         .glass-tube-container {
             margin-left: 4px;
             width: 90px; 
@@ -93,7 +91,6 @@
             pointer-events: none;
         }
 
-        /* --- QUESTION AREA --- */
         .question-area {
             flex: 1;
             display: flex;
@@ -102,7 +99,6 @@
             padding-right: 5px;
         }
         
-        /* Hide scrollbar */
         .question-area::-webkit-scrollbar { display: none; }
 
         .question-title {
@@ -152,7 +148,6 @@
             box-shadow: 0 4px 12px rgba(16, 185, 129, 0.1);
         }
 
-        /* The radio/checkbox circle */
         .radio-circle {
             width: 20px;
             height: 20px;
@@ -176,7 +171,6 @@
             border-radius: 50%;
         }
 
-        /* Text Input Styling */
         .text-input {
             width: 100%;
             padding: 20px;
@@ -197,7 +191,6 @@
             background: #FFFFFF;
         }
 
-        /* --- FOOTER --- */
         .footer {
             display: flex;
             justify-content: space-between;
@@ -244,7 +237,6 @@
 
     <div class="app-container">
         
-        <!-- HEADER -->
         <header class="header">
             <div class="logo-group">
                 <img src="images/dc7d4e8d-a294-468f-a5e6-976221b2639b.png" alt="Logo" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3069/3069172.png'">
@@ -256,14 +248,12 @@
             </div>
         </header>
 
-        <!-- QUESTION AREA -->
         <div class="question-area">
             <div class="question-title" id="qTitle">Loading...</div>
             <div class="question-hint" id="qHint">Please wait.</div>
             <div class="options" id="options"></div>
         </div>
 
-        <!-- FOOTER -->
         <div class="footer">
             <button class="back-btn" onclick="prevQuestion()">← Back</button>
             <button class="next-btn disabled" id="nextBtn" onclick="nextQuestion()">Next</button>
@@ -272,93 +262,28 @@
     </div>
 
     <script>
-        // The 10 Clinical Bio Questions
         const questions = [
-            {
-                id: "age_start",
-                type: "single",
-                title: "When did your MD start?",
-                hint: "Choose the closest estimate.",
-                options: ["Age 5 - 10", "Age 10 - 15", "Age 15 - 20", "Recently", "Can't tell"]
-            },
-            {
-                id: "causes",
-                type: "multiple",
-                title: "What do you think caused it?",
-                hint: "Select all that apply.",
-                options: ["Loss of a loved one", "Bullying or social rejection", "Childhood trauma or abuse", "Emotional neglect", "High stress or anxiety", "I don't know"]
-            },
-            {
-                id: "time_spent",
-                type: "single",
-                title: "How much time do you spend daydreaming daily?",
-                hint: "Choose the closest estimate.",
-                options: ["0 - 1 hour", "1 - 3 hours", "4 - 6 hours", "7+ hours", "Can't tell"]
-            },
-            {
-                id: "triggers",
-                type: "multiple",
-                title: "What triggers your daydreaming?",
-                hint: "Select all that apply.",
-                options: ["Music", "Being alone", "Boredom", "Pacing or repetitive movement", "Stressful situations", "Unstructured free time"]
-            },
-            {
-                id: "physical_behaviors",
-                type: "multiple",
-                title: "What do you physically do while daydreaming?",
-                hint: "Select all that apply.",
-                options: ["Pacing back and forth", "Listening to music", "Sitting still", "Rocking or shaking", "Whispering or mouthing words", "Making facial expressions"]
-            },
-            {
-                id: "immediate_feelings",
-                type: "multiple",
-                title: "How do you feel right after daydreaming?",
-                hint: "Select all that apply.",
-                options: ["Guilty", "Ashamed", "Frustrated", "Empty", "Relieved"]
-            },
-            {
-                id: "tried_before",
-                type: "text",
-                title: "What have you tried to stop or manage MD?",
-                hint: "Type any methods, habits, or techniques you have tried (e.g., willpower, keeping busy, therapy).",
-                placeholder: "Type your answer here..."
-            },
-            {
-                id: "long_term_impact",
-                type: "multiple",
-                title: "How does MD affect you in the long run?",
-                hint: "Select all that apply.",
-                options: ["Feeling lonely or isolated", "Constant fatigue", "High stress or anxiety", "Depression or low mood", "Emotionally drained"]
-            },
-            {
-                id: "profession",
-                type: "text",
-                title: "What is your profession or main daily activity?",
-                hint: "Allepeed uses this to tailor focus tools and grounding exercises to your specific routine.",
-                placeholder: "e.g., Student, Engineer, Baker, Designer..."
-            },
-            {
-                id: "goal",
-                type: "text",
-                title: "What is your main goal for using Allepeed?",
-                hint: "Your AI companion will use this to personalize your daily interventions.",
-                placeholder: "e.g., I want to regain 2 hours a day to study..."
-            }
+            { id: "age_start", type: "single", title: "When did your MD start?", hint: "Choose the closest estimate.", options: ["Age 5 - 10", "Age 10 - 15", "Age 15 - 20", "Recently", "Can't tell"] },
+            { id: "causes", type: "multiple", title: "What do you think caused it?", hint: "Select all that apply.", options: ["Loss of a loved one", "Bullying or social rejection", "Childhood trauma or abuse", "Emotional neglect", "High stress or anxiety", "I don't know"] },
+            { id: "time_spent", type: "single", title: "How much time do you spend daydreaming daily?", hint: "Choose the closest estimate.", options: ["0 - 1 hour", "1 - 3 hours", "4 - 6 hours", "7+ hours", "Can't tell"] },
+            { id: "triggers", type: "multiple", title: "What triggers your daydreaming?", hint: "Select all that apply.", options: ["Music", "Being alone", "Boredom", "Pacing or repetitive movement", "Stressful situations", "Unstructured free time"] },
+            { id: "physical_behaviors", type: "multiple", title: "What do you physically do while daydreaming?", hint: "Select all that apply.", options: ["Pacing back and forth", "Listening to music", "Sitting still", "Rocking or shaking", "Whispering or mouthing words", "Making facial expressions"] },
+            { id: "immediate_feelings", type: "multiple", title: "How do you feel right after daydreaming?", hint: "Select all that apply.", options: ["Guilty", "Ashamed", "Frustrated", "Empty", "Relieved"] },
+            { id: "tried_before", type: "text", title: "What have you tried to stop or manage MD?", hint: "Type any methods, habits, or techniques you have tried (e.g., willpower, keeping busy, therapy).", placeholder: "Type your answer here..." },
+            { id: "long_term_impact", type: "multiple", title: "How does MD affect you in the long run?", hint: "Select all that apply.", options: ["Feeling lonely or isolated", "Constant fatigue", "High stress or anxiety", "Depression or low mood", "Emotionally drained"] },
+            { id: "profession", type: "text", title: "What is your profession or main daily activity?", hint: "Allepeed uses this to tailor focus tools and grounding exercises to your specific routine.", placeholder: "e.g., Student, Engineer, Baker, Designer..." },
+            { id: "goal", type: "text", title: "What is your main goal for using Allepeed?", hint: "Your AI companion will use this to personalize your daily interventions.", placeholder: "e.g., I want to regain 2 hours a day to study..." }
         ];
 
         let current = 0;
-        // Load answers from localStorage, or start fresh
         let answers = JSON.parse(localStorage.getItem('allepeed_bio_answers')) || {};
         const $ = id => document.getElementById(id);
 
         function renderQuestion() {
             const q = questions[current];
-            
-            // Update text
             $("qTitle").innerText = q.title;
             $("qHint").innerText = q.hint;
             
-            // Render inputs based on type
             const optionsContainer = $("options");
             optionsContainer.innerHTML = '';
             
@@ -366,13 +291,11 @@
                 q.options.forEach((opt, index) => {
                     const div = document.createElement('div');
                     let isSelected = false;
-                    
                     if (q.type === 'single') {
                         isSelected = (answers[q.id] === index);
                     } else {
                         isSelected = (answers[q.id] && answers[q.id].includes(index));
                     }
-                    
                     div.className = 'option-box' + (isSelected ? ' selected' : '');
                     div.innerHTML = `<span>${opt}</span><div class="radio-circle"></div>`;
                     div.onclick = function() { selectOption(this, index) };
@@ -391,28 +314,22 @@
                 optionsContainer.appendChild(textarea);
             }
 
-            // Update Progress Bar
             const progress = (current / questions.length) * 100;
             $("tubeFill").style.width = `${progress}%`;
 
-            // Update Next Button state
             updateNextButton();
             $("nextBtn").innerText = current === questions.length - 1 ? "Finish" : "Next";
         }
 
         function selectOption(element, index) {
             const q = questions[current];
-            
             if (q.type === 'single') {
-                // Deselect all
                 document.querySelectorAll('.option-box').forEach(box => box.classList.remove('selected'));
                 element.classList.add('selected');
                 answers[q.id] = index;
             } else if (q.type === 'multiple') {
-                // Toggle selection
                 element.classList.toggle('selected');
                 let selectedIndexes = answers[q.id] || [];
-                
                 if (selectedIndexes.includes(index)) {
                     selectedIndexes = selectedIndexes.filter(i => i !== index);
                 } else {
@@ -420,7 +337,6 @@
                 }
                 answers[q.id] = selectedIndexes;
             }
-            
             saveState();
             updateNextButton();
         }
@@ -428,7 +344,6 @@
         function updateNextButton() {
             const q = questions[current];
             let hasAnswer = false;
-            
             if (q.type === 'single') {
                 hasAnswer = (answers[q.id] !== undefined);
             } else if (q.type === 'multiple') {
@@ -436,7 +351,6 @@
             } else if (q.type === 'text') {
                 hasAnswer = (answers[q.id] && answers[q.id].trim() !== '');
             }
-
             if (hasAnswer) {
                 $("nextBtn").classList.remove('disabled');
             } else {
@@ -455,10 +369,32 @@
                 current++;
                 renderQuestion();
             } else {
-                // Finish
                 $("tubeFill").style.width = "100%";
-                alert("Bio Complete! Data saved locally. Next step: Python Backend.");
-                // window.location.href = 'dashboard.html';
+                $("nextBtn").innerText = "Saving...";
+                $("nextBtn").classList.add('disabled');
+
+                const userId = localStorage.getItem('allepeed_user_id');
+
+                fetch("http://127.0.0.1:8000/api/update-bio", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        user_id: parseInt(userId),
+                        bio: answers
+                    })
+                })
+                .then(response => {
+                    if (!response.ok) throw new Error("Failed to save bio");
+                    return response.json();
+                })
+                .then(data => {
+                    alert("Bio Complete! Account fully saved.");
+                })
+                .catch(error => {
+                    alert(error.message);
+                    $("nextBtn").innerText = "Finish";
+                    $("nextBtn").classList.remove('disabled');
+                });
             }
         }
 
@@ -467,12 +403,10 @@
                 current--;
                 renderQuestion();
             } else {
-                // If at the very start, go back to Bio Intro
                 window.location.href = 'bio-intro.html';
             }
         }
 
-        // Initialize first question
         renderQuestion();
     </script>
 </body>

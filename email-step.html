@@ -130,7 +130,10 @@
                 <i class="fa-solid fa-eye toggle-password" onclick="togglePassword('confirm-password', this)"></i>
                 <span class="error-text" id="confirm-password-error">Passwords do not match.</span>
             </div>
-
+             <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 20px; margin-left: 10px;">
+                <input type="checkbox" id="keep-logged-in" style="width: 18px; height: 18px; accent-color: #10B981;" checked>
+                <label for="keep-logged-in" style="font-size: 14px; color: #6B7280; font-weight: 500;">Keep me logged in on this device</label>
+            </div>
             <div class="bottom-actions">
                 <button type="button" class="btn btn-secondary" onclick="window.location.href='name-step.html'">Back</button>
                 <button type="submit" class="btn btn-primary">Next</button>
@@ -171,8 +174,7 @@
                 icon.classList.add('fa-eye');
             }
         }
-
-        function validateAndNext() {
+        async function validateAndNext() {
             let isValid = true;
             
             const email = document.getElementById('email').value.trim();
@@ -200,9 +202,52 @@
                 return; 
             }
 
-            window.location.href = 'bio-intro.html';
-        }
+            const btn = document.querySelector('.btn-primary');
+            btn.innerText = "Saving...";
 
+            const userData = {
+                email: email,
+                password: password,
+                nickname: localStorage.getItem('allepeed_username') || "User",
+                age: localStorage.getItem('allepeed_age') || "20",
+                gender: localStorage.getItem('allepeed_gender') || "none"
+            };
+
+            try {
+                const response = await fetch('http://127.0.0.1:8000/api/signup', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(userData)
+                });
+
+                const data = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(data.detail || "Failed to create account");
+                }
+
+                // 1. Get the checkbox state
+                const keepLoggedIn = document.getElementById('keep-logged-in').checked;
+
+                // 2. Save the ID and email for the OTP page
+                localStorage.setItem('allepeed_user_id', data.user_id);
+                localStorage.setItem('allepeed_email', email);
+
+                // 3. Handle the "Keep me logged in" logic
+                if (keepLoggedIn) {
+                    localStorage.setItem('allepeed_auto_login', 'true');
+                } else {
+                    localStorage.removeItem('allepeed_auto_login');
+                }
+
+                // 4. Move to the OTP page
+                window.location.href = 'otp.html';
+                
+            } catch (error) {
+                alert("Error creating account: " + error.message);
+                btn.innerText = "Next";
+            }
+        }
         function showError(fieldId) {
             const input = document.getElementById(fieldId);
             input.classList.add('error');
