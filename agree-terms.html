@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Terms Agreement - Allepeed</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg-cream: #FDFBF7; --text-dark: #1C1E21; --text-muted: #6B7280; --green-gradient: linear-gradient(135deg, #059669 0%, #10B981 100%); --border-color: #E5E7EB; }
+        html, body { margin: 0; padding: 0; height: 100%; width: 100%; overflow: hidden; background: var(--bg-cream); position: fixed; top: 0; left: 0; font-family: 'Inter', sans-serif; }
+        .app-container { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 30px 24px; }
+        .header { display: flex; align-items: center; gap: 8px; margin-bottom: 30px; }
+        .header img { width: 32px; height: 32px; }
+        .header span { font-size: 22px; font-weight: 800; color: var(--text-dark); }
+        .title { font-size: 26px; font-weight: 800; margin-bottom: 16px; }
+        .terms-box {
+            background: #FFFFFF; border: 1px solid var(--border-color); border-radius: 16px;
+            padding: 20px; font-size: 14px; line-height: 1.6; color: #4B5563;
+            height: 220px; overflow-y: auto; margin-bottom: 20px;
+        }
+        .terms-box h3 { font-size: 16px; font-weight: 700; color: #1C1E21; margin-bottom: 8px; }
+        .terms-box p { margin-bottom: 12px; }
+        .checkbox-group { display: flex; align-items: center; gap: 10px; margin-left: 10px; margin-bottom: 20px; }
+        .checkbox-group input { width: 20px; height: 20px; accent-color: #10B981; }
+        .checkbox-group label { font-size: 14px; color: var(--text-dark); font-weight: 600; }
+        .btn { width: 100%; padding: 18px; border-radius: 50px; border: none; background: var(--green-gradient); color: white; font-size: 16px; font-weight: 700; cursor: pointer; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25); margin-bottom: 12px; }
+        .btn:disabled { opacity: 0.4; pointer-events: none; }
+        .btn-secondary { width: 100%; padding: 18px; border-radius: 50px; border: 2px solid var(--border-color); background: transparent; color: var(--text-muted); font-size: 16px; font-weight: 700; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <img src="images/dc7d4e8d-a294-468f-a5e6-976221b2639b.png" alt="Logo" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3069/3069172.png'">
+            <span>allepeed</span>
+        </header>
+
+        <div class="title">Before we begin.</div>
+
+        <div class="terms-box">
+            <h3>1. Nature of Service</h3>
+            <p>Allepeed is a structured digital tool designed for time management, grounding, and awareness. It is not a medical device or substitute for professional psychological treatment.</p>
+            <h3>2. Emergency Situations</h3>
+            <p>Allepeed is not equipped to handle emergencies. If you are in crisis, contact local emergency services immediately.</p>
+            <h3>3. Data & Privacy</h3>
+            <p>Your bio data is used to personalize your experience. We do not sell your data. You can request deletion at any time.</p>
+            <h3>4. Eligibility</h3>
+            <p>You must be at least 13 years old to use Allepeed.</p>
+            <p>Read the full <a href="terms.html" style="color: #059669;">Terms of Use</a> and <a href="privacy.html" style="color: #059669;">Privacy Policy</a>.</p>
+        </div>
+
+        <div class="checkbox-group">
+            <input type="checkbox" id="agree-checkbox" onchange="toggleButton()">
+            <label for="agree-checkbox">I agree to the Terms of Use and Privacy Policy.</label>
+        </div>
+
+        <button class="btn" id="continue-btn" disabled onclick="continueToApp()">Agree & Continue</button>
+        <button class="btn-secondary" onclick="declineTerms()">Decline</button>
+    </div>
+
+    <script>
+        function toggleButton() {
+            const checkbox = document.getElementById('agree-checkbox');
+            const btn = document.getElementById('continue-btn');
+            btn.disabled = !checkbox.checked;
+        }
+
+        function continueToApp() {
+            localStorage.setItem('allepeed_terms_agreed', 'true');
+            window.location.href = 'dashboard.html';
+        }
+
+        function declineTerms() {
+            localStorage.clear();
+            sessionStorage.clear();
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

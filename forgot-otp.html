@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Verify Reset Code - Allepeed</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --bg-cream: #FDFBF7; --text-dark: #1C1E21; --text-muted: #6B7280; --green-gradient: linear-gradient(135deg, #059669 0%, #10B981 100%); --border-color: #E5E7EB; --error-red: #EF4444; }
+        html, body { margin: 0; padding: 0; height: 100%; width: 100%; overflow: hidden; background: var(--bg-cream); position: fixed; top: 0; left: 0; font-family: 'Inter', sans-serif; }
+        .app-container { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 30px 24px; }
+        .header { display: flex; align-items: center; gap: 8px; margin-bottom: 40px; }
+        .header img { width: 32px; height: 32px; }
+        .header span { font-size: 22px; font-weight: 800; color: var(--text-dark); }
+        .content { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+        .title { font-size: 28px; font-weight: 800; margin-bottom: 12px; text-align: center; }
+        .subtitle { font-size: 15px; color: var(--text-muted); margin-bottom: 20px; text-align: center; line-height: 1.5; }
+        .timer { text-align: center; font-size: 14px; font-weight: 700; color: #10B981; margin-bottom: 20px; }
+        .otp-container { display: flex; justify-content: center; gap: 10px; margin-bottom: 40px; }
+        .otp-input { width: 50px; height: 60px; text-align: center; font-size: 24px; font-weight: 700; border: 2px solid var(--border-color); border-radius: 12px; background: #FFFFFF; color: var(--text-dark); outline: none; }
+        .otp-input:focus { border-color: #10B981; }
+        .otp-input.error { border-color: var(--error-red); background: #FEF2F2; }
+        .btn { width: 100%; padding: 18px; border-radius: 50px; border: none; background: var(--green-gradient); color: white; font-size: 16px; font-weight: 700; cursor: pointer; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25); margin-bottom: 20px; }
+        .btn:disabled { opacity: 0.5; }
+        .resend-container { text-align: center; margin-bottom: 20px; }
+        .resend-text { font-size: 14px; color: var(--text-muted); }
+        .resend-btn { background: none; border: none; color: #10B981; font-weight: 700; font-size: 14px; cursor: pointer; padding: 0; }
+        .resend-btn:disabled { color: #9CA3AF; cursor: not-allowed; }
+        .back-link { text-align: center; font-size: 14px; color: var(--text-muted); font-weight: 600; text-decoration: none; cursor: pointer; }
+        @media (min-width: 600px) { body { display: flex; justify-content: center; align-items: center; background-color: #E5E7EB; } .app-container { position: relative; inset: auto; width: 100%; max-width: 420px; height: 85vh; background-color: var(--bg-cream); border-radius: 30px; box-shadow: 0 20px 50px rgba(0,0,0,0.1); } }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <img src="images/dc7d4e8d-a294-468f-a5e6-976221b2639b.png" alt="Logo" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3069/3069172.png'">
+            <span>allepeed</span>
+        </header>
+
+        <div class="content">
+            <div class="title">Enter Reset Code</div>
+            <div class="subtitle">We sent a 6-digit code to<br><strong id="display-email">your email</strong></div>
+            <div class="timer" id="timer-text">Code expires in 120s</div>
+
+            <div class="otp-container">
+                <input type="text" maxlength="1" class="otp-input" id="otp-1" onkeyup="moveFocus(this, 'otp-2')">
+                <input type="text" maxlength="1" class="otp-input" id="otp-2" onkeyup="moveFocus(this, 'otp-3')">
+                <input type="text" maxlength="1" class="otp-input" id="otp-3" onkeyup="moveFocus(this, 'otp-4')">
+                <input type="text" maxlength="1" class="otp-input" id="otp-4" onkeyup="moveFocus(this, 'otp-5')">
+                <input type="text" maxlength="1" class="otp-input" id="otp-5" onkeyup="moveFocus(this, 'otp-6')">
+                <input type="text" maxlength="1" class="otp-input" id="otp-6" onkeyup="moveFocus(this, null)">
+            </div>
+
+            <button class="btn" id="verify-btn" onclick="verifyResetOTP()">Verify Code</button>
+
+            <!-- Resend button -->
+            <div class="resend-container">
+                <span class="resend-text">Didn't receive the code? </span>
+                <button id="resend-btn" class="resend-btn" onclick="resendResetOTP()">Resend</button>
+            </div>
+
+            <a class="back-link" href="login.html">← Back to Login</a>
+        </div>
+    </div>
+
+    <script>
+        const userEmail = localStorage.getItem('allepeed_reset_email');
+        if (userEmail) document.getElementById('display-email').innerText = userEmail;
+
+        function moveFocus(currentInput, nextInputId) {
+            if (currentInput.value.length === 1 && nextInputId) {
+                document.getElementById(nextInputId).focus();
+            }
+        }
+
+        let timerInterval = null;
+        let secondsLeft = 120;
+
+        function startCountdown() {
+            if (timerInterval) clearInterval(timerInterval);
+            secondsLeft = 120;
+
+            const timerText = document.getElementById('timer-text');
+            const verifyBtn = document.getElementById('verify-btn');
+            timerText.style.color = "#10B981";
+            verifyBtn.disabled = false;
+
+            timerInterval = setInterval(() => {
+                secondsLeft--;
+                if (secondsLeft <= 0) {
+                    clearInterval(timerInterval);
+                    timerText.innerText = "Code expired. Please resend.";
+                    timerText.style.color = "#EF4444";
+                    verifyBtn.disabled = true;
+                } else {
+                    timerText.innerText = `Code expires in ${secondsLeft}s`;
+                }
+            }, 1000);
+        }
+
+        startCountdown();
+
+        async function verifyResetOTP() {
+            const inputs = document.querySelectorAll('.otp-input');
+            let otpCode = '';
+            inputs.forEach(i => otpCode += i.value);
+
+            if (otpCode.length < 6) return alert("Enter all 6 digits.");
+
+            const btn = document.getElementById('verify-btn');
+            btn.innerText = "Verifying...";
+            btn.disabled = true;
+
+            try {
+                const res = await fetch('http://127.0.0.1:8000/api/verify-otp', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: userEmail, otp: otpCode })
+                });
+
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.detail);
+
+                window.location.href = 'reset-password.html';
+
+            } catch (error) {
+                inputs.forEach(i => i.classList.add('error'));
+                alert(error.message);
+                btn.innerText = "Verify Code";
+                btn.disabled = false;
+            }
+        }
+
+        async function resendResetOTP() {
+            const resendBtn = document.getElementById('resend-btn');
+            resendBtn.disabled = true;
+            resendBtn.innerText = "Sending...";
+
+            try {
+                const response = await fetch('http://127.0.0.1:8000/api/forgot-password', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: userEmail })
+                });
+
+                if (response.ok) {
+                    alert("A new code has been sent!");
+                    startCountdown();
+
+                    let cooldown = 60;
+                    resendBtn.innerText = `Wait ${cooldown}s`;
+                    resendBtn.style.color = "#9CA3AF";
+
+                    const timer = setInterval(() => {
+                        cooldown--;
+                        resendBtn.innerText = `Wait ${cooldown}s`;
+                        if (cooldown <= 0) {
+                            clearInterval(timer);
+                            resendBtn.innerText = "Resend";
+                            resendBtn.disabled = false;
+                            resendBtn.style.color = "#10B981";
+                        }
+                    }, 1000);
+                } else {
+                    alert("Failed to resend code.");
+                    resendBtn.innerText = "Resend";
+                    resendBtn.disabled = false;
+                }
+            } catch (error) {
+                alert("Error connecting to server.");
+                resendBtn.innerText = "Resend";
+                resendBtn.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>

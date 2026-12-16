@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#FDFBF7">
+    <link rel="manifest" href="manifest.json">
+    <title>Allepeed</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg-cream: #FDFBF7; --text-dark: #1C1E21; --text-muted: #6B7280; --green-gradient: linear-gradient(135deg, #059669 0%, #10B981 100%); }
+        html, body { margin: 0; padding: 0; height: 100%; width: 100%; background: #FFFFFF; display: flex; justify-content: center; align-items: center; font-family: 'Inter', sans-serif; }
+        .dashboard-container { width: 100%; max-width: 400px; height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+        .logo { width: 60px; height: 60px; margin-bottom: 20px; }
+        .title { font-size: 32px; font-weight: 800; color: var(--text-dark); margin-bottom: 10px; }
+        .subtitle { font-size: 16px; color: var(--text-muted); line-height: 1.5; padding: 0 40px; }
+        .fake-nav { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 20px; background: #FFFFFF; padding: 12px 24px; border-radius: 30px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        .fake-nav span { font-size: 13px; font-weight: 700; color: var(--text-muted); cursor: pointer; }
+        .fake-nav span.active { color: #10B981; }
+        .logout-btn { position: absolute; top: 20px; right: 20px; background: none; border: none; color: var(--text-muted); font-weight: 700; cursor: pointer; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+    <button class="logout-btn" onclick="logout()">Logout</button>
+
+    <div class="dashboard-container">
+        <img src="images/dc7d4e8d-a294-468f-a5e6-976221b2639b.png" alt="Logo" class="logo" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3069/3069172.png'">
+        <div class="title">allepeed</div>
+        <div class="subtitle">Your reality anchor is coming soon. We are building the full experience.</div>
+    </div>
+
+    <div class="fake-nav">
+        <span class="active">Home</span>
+        <span>Focus</span>
+        <span>Progress</span>
+        <span>Activity</span>
+    </div>
+
+    <script>
+        function logout() {
+            localStorage.clear();
+            sessionStorage.clear();
+            window.location.href = 'index.html';
+        }
+
+        // Check if user is logged in
+        const userId = localStorage.getItem('allepeed_user_id');
+        if (!userId) {
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

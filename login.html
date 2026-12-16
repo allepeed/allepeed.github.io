@@ -83,19 +83,24 @@
             font-size: 18px;
         }
 
-        .checkbox-group {
-            display: flex; align-items: center; gap: 10px; margin-left: 10px;
-        }
+        .checkbox-group { display: flex; align-items: center; gap: 10px; margin-left: 10px; }
         .checkbox-group input { width: 18px; height: 18px; accent-color: #10B981; }
         .checkbox-group label { font-size: 14px; color: var(--text-muted); font-weight: 500; }
 
-        .bottom-actions { display: flex; justify-content: space-between; gap: 16px; margin-top: auto; flex-shrink: 0; padding-top: 20px; }
-        .btn { padding: 18px; border-radius: 50px; font-size: 16px; font-weight: 700; cursor: pointer; border: none; transition: transform 0.2s; display: flex; justify-content: center; align-items: center; width: 100%; }
+        .btn { width: 100%; padding: 18px; border-radius: 50px; font-size: 16px; font-weight: 700; cursor: pointer; border: none; transition: transform 0.2s; display: flex; justify-content: center; align-items: center; }
         .btn:active { transform: scale(0.97); }
-        .btn-primary { background: var(--green-gradient); color: white; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25); }
-        
+        .btn-primary { background: var(--green-gradient); color: white; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25); margin-top: 20px; }
+
+        .links-container {
+            display: flex; flex-direction: column; gap: 14px; margin-top: 30px; align-items: center;
+        }
         .text-link {
-            text-align: center; margin-top: 20px; font-size: 14px; color: var(--text-muted); font-weight: 600; cursor: pointer;
+            font-size: 14px; color: var(--text-muted); font-weight: 600; cursor: pointer; text-decoration: none;
+        }
+        .text-link:hover { color: #10B981; }
+
+        .back-link {
+            display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--text-muted); font-weight: 600; cursor: pointer; margin-bottom: 10px; text-decoration: none;
         }
 
         @media (min-width: 600px) {
@@ -108,6 +113,10 @@
 
     <div class="app-container">
         
+        <a href="index.html" class="back-link">
+            <i class="fa-solid fa-arrow-left"></i> Back
+        </a>
+
         <header class="app-header">
             <img src="images/dc7d4e8d-a294-468f-a5e6-976221b2639b.png" alt="Logo" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3069/3069172.png'">
             <span>allepeed</span>
@@ -131,11 +140,12 @@
                 <label for="keep-logged-in">Keep me logged in</label>
             </div>
 
-            <div style="margin-top: 20px;">
-                <button type="submit" class="btn btn-primary">Log In</button>
-            </div>
+            <button type="submit" class="btn btn-primary">Log In</button>
 
-            <div class="text-link" onclick="window.location.href='app.html'">Don't have an account? Create one</div>
+            <div class="links-container">
+                <a class="text-link" href="forgot-password.html">Forgot Password?</a>
+                <a class="text-link" href="app.html">Don't have an account? Create one</a>
+            </div>
 
         </form>
 
@@ -184,18 +194,15 @@
                     throw new Error(data.detail || "Invalid credentials");
                 }
 
-                // Login successful!
                 localStorage.setItem('allepeed_user_id', data.user_id);
                 localStorage.setItem('allepeed_email', email);
 
-                // Handle the "Keep me logged in" logic
                 if (keepLoggedIn) {
                     localStorage.setItem('allepeed_auto_login', 'true');
                 } else {
                     localStorage.removeItem('allepeed_auto_login');
                 }
 
-                // Redirect to the blank dashboard
                 window.location.href = 'dashboard.html';
 
             } catch (error) {

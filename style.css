@@ -274,3 +274,9 @@ body {
         justify-content: center;
     }
 }
+
+        .btn-secondary {
+            width: 100%; padding: 18px; border-radius: 50px; border: 2px solid var(--border-color);
+            background: transparent; color: var(--text-muted); font-size: 16px; font-weight: 700;
+            cursor: pointer; margin-top: 12px;
+        }

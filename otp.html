@@ -3,106 +3,52 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="theme-color" content="#FDFBF7">
     <link rel="manifest" href="manifest.json">
-
     <title>Verify Email - Allepeed</title>
-    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
     <style>
-        :root {
-            --bg-cream: #FDFBF7;
-            --text-dark: #1C1E21;
-            --text-muted: #6B7280;
-            --green-gradient: linear-gradient(135deg, #059669 0%, #10B981 100%);
-            --border-color: #E5E7EB;
-            --error-red: #EF4444;
-        }
-
-        html, body {
-            margin: 0; padding: 0; height: 100%; width: 100%;
-            overflow: hidden; background-color: var(--bg-cream);
-            position: fixed; top: 0; left: 0;
-        }
-
+        :root { --bg-cream: #FDFBF7; --text-dark: #1C1E21; --text-muted: #6B7280; --green-gradient: linear-gradient(135deg, #059669 0%, #10B981 100%); --border-color: #E5E7EB; --error-red: #EF4444; }
+        html, body { margin: 0; padding: 0; height: 100%; width: 100%; overflow: hidden; background-color: var(--bg-cream); position: fixed; top: 0; left: 0; }
         * { box-sizing: border-box; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
-        
-        .app-container {
-            position: absolute; inset: 0; display: flex; flex-direction: column;
-            padding: 30px 24px; padding-bottom: calc(24px + env(safe-area-inset-bottom));
-        }
-
+        .app-container { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 30px 24px; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
         .header { display: flex; align-items: center; gap: 8px; margin-bottom: 40px; }
         .header img { width: 32px; height: 32px; object-fit: contain; }
         .header span { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; color: var(--text-dark); }
-
         .content { flex: 1; display: flex; flex-direction: column; justify-content: center; }
-        
         .title { font-size: 28px; font-weight: 800; color: var(--text-dark); margin-bottom: 12px; text-align: center; }
         .subtitle { font-size: 15px; color: var(--text-muted); margin-bottom: 40px; text-align: center; line-height: 1.5; }
-        
-        /* OTP Input Boxes */
         .otp-container { display: flex; justify-content: center; gap: 10px; margin-bottom: 40px; }
-        .otp-input {
-            width: 50px; height: 60px; text-align: center; font-size: 24px; font-weight: 700;
-            border: 2px solid var(--border-color); border-radius: 12px;
-            background: #FFFFFF; color: var(--text-dark); outline: none; transition: all 0.2s;
-        }
+        .otp-input { width: 50px; height: 60px; text-align: center; font-size: 24px; font-weight: 700; border: 2px solid var(--border-color); border-radius: 12px; background: #FFFFFF; color: var(--text-dark); outline: none; transition: all 0.2s; }
         .otp-input:focus { border-color: #10B981; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.1); }
         .otp-input.error { border-color: var(--error-red); background: #FEF2F2; animation: shake 0.4s; }
-
-        @keyframes shake {
-            10%, 90% { transform: translate3d(-1px, 0, 0); }
-            20%, 80% { transform: translate3d(2px, 0, 0); }
-            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
-            40%, 60% { transform: translate3d(4px, 0, 0); }
-        }
-
-        .btn {
-            width: 100%; padding: 18px; border-radius: 50px; border: none;
-            background: var(--green-gradient); color: white; font-size: 16px; font-weight: 700;
-            cursor: pointer; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25);
-            transition: opacity 0.3s; margin-bottom: 20px;
-        }
+        @keyframes shake { 10%, 90% { transform: translate3d(-1px, 0, 0); } 20%, 80% { transform: translate3d(2px, 0, 0); } 30%, 50%, 70% { transform: translate3d(-4px, 0, 0); } 40%, 60% { transform: translate3d(4px, 0, 0); } }
+        .btn { width: 100%; padding: 18px; border-radius: 50px; border: none; background: var(--green-gradient); color: white; font-size: 16px; font-weight: 700; cursor: pointer; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25); transition: opacity 0.3s; margin-bottom: 20px; }
         .btn:disabled { opacity: 0.5; pointer-events: none; }
-
         .resend-container { text-align: center; margin-bottom: 20px; }
         .resend-text { font-size: 14px; color: var(--text-muted); }
         .resend-btn { background: none; border: none; color: #10B981; font-weight: 700; font-size: 14px; cursor: pointer; padding: 0; }
         .resend-btn:disabled { color: #9CA3AF; cursor: not-allowed; }
-
-        .back-link {
-            text-align: center; font-size: 14px; color: var(--text-muted);
-            font-weight: 600; text-decoration: none; cursor: pointer;
-        }
-
-        @media (min-width: 600px) {
-            body { display: flex; justify-content: center; align-items: center; background-color: #E5E7EB; }
-            .app-container { position: relative; inset: auto; width: 100%; max-width: 420px; height: 85vh; background-color: var(--bg-cream); border-radius: 30px; box-shadow: 0 20px 50px rgba(0,0,0,0.1); padding-bottom: 24px; }
-        }
+        .back-link { text-align: center; font-size: 14px; color: var(--text-muted); font-weight: 600; text-decoration: none; cursor: pointer; }
+        @media (min-width: 600px) { body { display: flex; justify-content: center; align-items: center; background-color: #E5E7EB; } .app-container { position: relative; inset: auto; width: 100%; max-width: 420px; height: 85vh; background-color: var(--bg-cream); border-radius: 30px; box-shadow: 0 20px 50px rgba(0,0,0,0.1); padding-bottom: 24px; } }
     </style>
 </head>
 <body>
-
     <div class="app-container">
-        
         <header class="header">
             <img src="images/dc7d4e8d-a294-468f-a5e6-976221b2639b.png" alt="Logo" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3069/3069172.png'">
             <span>allepeed</span>
         </header>
-
         <div class="content">
             <div class="title">Check your email</div>
             <div class="subtitle">We sent a 6-digit verification code to<br><strong id="display-email">your email</strong></div>
-
+            <div id="timer-text" style="text-align: center; font-size: 14px; font-weight: 700; color: #10B981; margin-bottom: 20px;">Code expires in 120s</div>
             <div class="otp-container">
                 <input type="text" maxlength="1" class="otp-input" onkeyup="moveFocus(this, 'otp-2')" id="otp-1">
                 <input type="text" maxlength="1" class="otp-input" onkeyup="moveFocus(this, 'otp-3')" id="otp-2">
@@ -111,47 +57,67 @@
                 <input type="text" maxlength="1" class="otp-input" onkeyup="moveFocus(this, 'otp-6')" id="otp-5">
                 <input type="text" maxlength="1" class="otp-input" onkeyup="moveFocus(this, null)" id="otp-6">
             </div>
-
             <button class="btn" id="verify-btn" onclick="verifyOTP()">Verify Code</button>
-            
-            <!-- RESEND BUTTON -->
             <div class="resend-container">
                 <span class="resend-text">Didn't receive the code? </span>
                 <button id="resend-btn" class="resend-btn" onclick="resendOTP()">Resend</button>
             </div>
-
             <a class="back-link" onclick="window.location.href='email-step.html'">← Use a different email</a>
         </div>
-
     </div>
 
     <script>
-        // 1. Show the email the user entered
         const userEmail = localStorage.getItem('allepeed_email');
-        if (userEmail) {
-            document.getElementById('display-email').innerText = userEmail;
+        if (userEmail) document.getElementById('display-email').innerText = userEmail;
+
+        // Timer state
+        let timerInterval = null;
+        let secondsLeft = 120;
+
+        function startCountdown() {
+            if (timerInterval) clearInterval(timerInterval);
+            secondsLeft = 120;
+
+            const timerText = document.getElementById('timer-text');
+            const verifyBtn = document.getElementById('verify-btn');
+
+            timerText.style.color = "#10B981";
+            timerText.innerText = `Code expires in ${secondsLeft}s`;
+            verifyBtn.disabled = false;
+
+            timerInterval = setInterval(() => {
+                secondsLeft--;
+                if (secondsLeft <= 0) {
+                    clearInterval(timerInterval);
+                    timerText.innerText = "Code expired. Please resend.";
+                    timerText.style.color = "#EF4444";
+                    verifyBtn.disabled = true;
+                } else {
+                    timerText.innerText = `Code expires in ${secondsLeft}s`;
+                }
+            }, 1000);
         }
 
-        // 2. Auto-advance to the next box when a number is typed
+        // Start the timer on page load
+        startCountdown();
+
         function moveFocus(currentInput, nextInputId) {
             if (currentInput.value.length === 1) {
                 if (nextInputId) document.getElementById(nextInputId).focus();
-                else document.getElementById('verify-btn').focus(); 
+                else document.getElementById('verify-btn').focus();
             }
         }
 
-        // Handle Backspace to go back
         document.querySelectorAll('.otp-input').forEach((input, index) => {
             input.addEventListener('keydown', (e) => {
                 if (e.key === 'Backspace' && input.value.length === 0 && index > 0) {
                     const prevInput = document.querySelectorAll('.otp-input')[index - 1];
                     prevInput.focus();
-                    prevInput.value = ''; 
+                    prevInput.value = '';
                 }
             });
         });
 
-        // 3. Send to Python Backend to verify
         async function verifyOTP() {
             const inputs = document.querySelectorAll('.otp-input');
             let otpCode = '';
@@ -170,34 +136,23 @@
                 const response = await fetch('http://127.0.0.1:8000/api/verify-otp', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        email: userEmail,
-                        otp: otpCode
-                    })
+                    body: JSON.stringify({ email: userEmail, otp: otpCode })
                 });
-
                 const data = await response.json();
+                if (!response.ok) throw new Error(data.detail || "Invalid code");
 
-                if (!response.ok) {
-                    throw new Error(data.detail || "Invalid code");
-                }
-
-                // Success! Save ID and move to Bio
                 localStorage.setItem('allepeed_user_id', data.user_id);
                 window.location.href = 'bio-intro.html';
 
             } catch (error) {
-                // Show red border error
                 inputs.forEach(input => input.classList.add('error'));
                 if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
                 alert(error.message);
-                
                 btn.innerText = "Verify Code";
                 btn.disabled = false;
             }
         }
 
-        // 4. Resend OTP Logic
         async function resendOTP() {
             const resendBtn = document.getElementById('resend-btn');
             resendBtn.disabled = true;
@@ -212,8 +167,9 @@
 
                 if (response.ok) {
                     alert("A new code has been sent to your email!");
-                    
-                    // 60-second cooldown
+                    // FIX: restart the main 120s timer and re-enable Verify button
+                    startCountdown();
+
                     let timeLeft = 60;
                     resendBtn.innerText = `Wait ${timeLeft}s`;
                     resendBtn.style.color = "#9CA3AF";
